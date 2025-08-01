@@ -111,6 +111,30 @@ Or for GitLab:
 git remote set-url origin git@gitlab.com:your-org/your-repo.git
 ```
 
+#### 7. Optional: Configure SSH Config File
+
+To simplify SSH usage with multiple keys or aliases:
+
+Create or edit `~/.ssh/config`:
+
+```properties
+Host github.com
+  HostName github.com
+  PreferredAuthentications publickey
+  IdentityFile ~/.ssh/github_key
+
+Host gitlab.com
+  HostName gitlab.com
+  PreferredAuthentications publickey
+  IdentityFile ~/.ssh/gitlab_key
+```
+
+In Linux, make sure your `.ssh/config` file has proper permissions:
+
+```bash
+chmod 600 ~/.ssh/config
+```
+
 ## 🤠 Tips
 
 - Always work in a **feature branch**.
